@@ -19,3 +19,6 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# 계통 식별 정보(모선 번호·발전기 출력)가 담긴 예측 결과는 올리지 않음
+CASE1/results/test_predictions.csv
