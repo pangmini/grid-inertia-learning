@@ -22,3 +22,7 @@ Thumbs.db
 
 # 계통 식별 정보(모선 번호·발전기 출력)가 담긴 예측 결과는 올리지 않음
 CASE1/results/test_predictions.csv
+
+# CASE2 분석 중간 결과: 런별 파일 이름(모선 번호·외란 크기)과 대용량 파형이 들어 있음
+CASE2/analysis/results/*
+!CASE2/analysis/results/rocof_auc_by_case.csv

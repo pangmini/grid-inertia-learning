@@ -1,0 +1,11 @@
+﻿case,n,auc_rocof_0to0.5s_no_dp,auc_rocof_0to0.5s_dp_matched,best_t_no_dp,best_auc_no_dp
+case1_cont_inertia,1187,0.736,0.991,3.008,0.838
+case2_regional_inertia,1524,0.576,0.804,3.583,0.687
+case3_pq_zip_load,1586,0.709,0.98,1.083,0.865
+case4_multi_area_dist,2017,0.599,0.878,3.558,0.661
+case5_gen_trip,1165,0.832,1.0,2.183,0.887
+case6_multicase_random,2930,0.617,0.869,3.283,0.694
+case7_unit_decommit_ibr,1611,0.683,0.907,0.133,0.742
+case8_gov_beta_load_diversity,1805,0.612,0.727,0.508,0.649
+case9_ramp_and_multi_contingency,1705,0.668,0.744,0.133,0.682
+case10_realistic_digital_twin,1807,0.672,0.8,0.158,0.689
