@@ -92,6 +92,30 @@ $$
 
 **판단 기준** — 추가 특징의 이점이 미학습 조건에서 사라지면 데이터 확대에 앞서 다중 모선 측정이나 외란 크기 추정이 필요한지 검토한다. 실제 계통에서 독립적인 기준값을 확보하지 못한 경우에는 추정 일관성과 절대 정확도를 구분해 보고한다.
 
+## 6. 활용할 오픈소스 도구
+
+### 출력을 분포로 만들기 — Mixture Density Network
+
+- [sksq96/pytorch-mdn](https://github.com/sksq96/pytorch-mdn), [tonyduan/mdn](https://github.com/tonyduan/mdn)
+- 1절의 핵심은 같은 RoCoF에 정답이 여러 개라는 점이다. MSE나 MAE로 학습하면 모델은 그 정답들의 평균을 출력한다.
+- MDN은 해가 여러 개라는 사실을 분포의 봉우리 수로 직접 드러낸다. 추가 특징이 모호성을 줄이는지를 오차 수치뿐 아니라 분포가 좁아지고 봉우리가 하나로 모이는지로도 확인한다.
+
+### 예측 구간 보정 — Conformal Prediction
+
+- [scikit-learn-contrib/MAPIE](https://github.com/scikit-learn-contrib/MAPIE)
+- Conformal prediction으로 95% 예측 구간이 실제로 95%를 포함하는지 보장한다.
+- 미학습 조건(새 탈락 위치, 새 H 범위)에서 구간 폭이 얼마나 넓어지는지 함께 보고해 5절의 판단 기준을 정량화한다.
+
+### 시뮬레이션에서 실측으로 — 도메인 적응과 증강
+
+- [emadeldeen24/AdaTime](https://github.com/emadeldeen24/AdaTime): PSS/E로 학습한 모델을 NI·PMU 데이터에 적용하는 단계는 전형적인 도메인 이동 문제다. AdaTime은 시계열용 비지도 도메인 적응 방법(DANN, CDAN, Deep CORAL 등)을 PyTorch 한 틀에서 비교할 수 있게 해 준다.
+- [arundo/tsaug](https://github.com/arundo/tsaug): PMU 대역폭과 노이즈, 결측 패턴을 흉내 낸 증강을 학습에 넣는다.
+
+### 데이터 생성 속도 — 3절의 순차 실행 17.4일 문제
+
+- [NREL/PyPSSE](https://github.com/NREL/PyPSSE): psspy의 함수 수백 개를 몇 개의 메서드로 감싼 래퍼로, 동적 시뮬레이션을 완전히 지원한다. 시나리오 반복과 결과 관리 코드를 줄인다. ([NREL 소개](https://www.nrel.gov/grid/pypsse.html))
+- [CURENT/andes](https://github.com/CURENT/andes): 오픈소스 Python 동적 시뮬레이터로, 라이선스 제약 없이 여러 프로세스로 병렬 실행할 수 있다. 파이프라인과 모델을 ANDES로 먼저 빠르게 검증하고, 최종 데이터만 PSS/E로 생성한다.
+
 ## 참고 자료
 
 - [Meta Universal Brain Model](https://huggingface.co/facebook/universal-brain-base) — 다중 장비 신호의 자기지도학습 설계 참고
