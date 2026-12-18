@@ -26,3 +26,34 @@ CASE1/results/test_predictions.csv
 # CASE2 분석 중간 결과: 런별 파일 이름(모선 번호·외란 크기)과 대용량 파형이 들어 있음
 CASE2/analysis/results/*
 !CASE2/analysis/results/rocof_auc_by_case.csv
+
+# ── 공개 금지 (GITHUB_UPLOAD_RULES.md 1절) ──
+# 데이터 생성기, 내부 작업 폴더, 개인 실험 노트북
+inertia_ml_scenarios/
+ML/
+test.ipynb
+CASE2/data_gen_code.ipynb
+# 계통 모델 파일과 시뮬레이션 원본
+*.sav
+*.snp
+*.raw
+*.dyr
+*.sld
+*.cnv
+*.idv
+*.out
+*.log
+*.bak_*
+catboost_info/
+*.pkl
+# 런별 메타데이터
+*manifest*.csv
+*_runs.csv
+!CASE2/analysis/results/rocof_auc_by_case.csv
+# 인증 정보
+.env
+.env.*
+*.pem
+*.key
+# 로컬 전용 점검 목록(민감 단어)
+.local/
