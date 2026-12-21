@@ -118,7 +118,7 @@ case마다 Ek·|ΔP|가 중앙값에 가장 가까운 런 1개씩을 겹친 그�
 ## 5. 다음 단계
 
 - [ ] 현재 분할에서 RoCoF 단독 기준선을 시드 5개로 다시 계산
-- [ ] 후보: 모선 주파수의 **전기기계 진동 주파수**. 진동 주파수는 관성의 제곱근에 반비례하고 ΔP 크기와는 거의 무관하다. 그림 3.3에서 관성 낮은 런의 진동이 더 빠른 경향이 보이지만 아직 측정하지 않았다.
+- [x] 후보: 모선 주파수의 **전기기계 진동 주파수**. 60초 데이터에서 측정해 특징 `osc_peak_Hz`로 추가했다. case 1·3·5에서 Ek와 순위상관 −0.91~−0.95, case 7~10에서 −0.36~−0.56. 자세한 내용은 [`PSD_ANALYSIS.md`](PSD_ANALYSIS.md)
 - [ ] 후보: 고정 시점 Δf(외란 후 1~4 s), 기울기 감소 시점, 0~0.5 s 대 0.5~1 s 기울기 비율
 - [ ] 후보: 전압 크기·위상각 변화와 주파수 변화의 비율 (ΔP 크기를 상쇄하는 비율 특징)
 - [ ] 특징마다 [`VALIDATION_RULES.md`](../VALIDATION_RULES.md) 4절 절차(한 번에 하나, 시드 반복, 부트스트랩 신뢰구간, 그룹 분할)로 비교
@@ -132,3 +132,5 @@ case마다 Ek·|ΔP|가 중앙값에 가장 가까운 런 1개씩을 겹친 그�
 | [`analysis/plot_physics_check.py`](analysis/plot_physics_check.py) | 정제 데이터 물리 점검 그림 (`plots/data_check/`) |
 | [`analysis/plot_rocof_by_case.py`](analysis/plot_rocof_by_case.py) | case별 RoCoF 곡선·판별력 그림 |
 | [`analysis/plot_rocof_overlay.py`](analysis/plot_rocof_overlay.py) | case별 대표 런 RoCoF 겹침 그림 |
+| [`PSD_ANALYSIS.md`](PSD_ANALYSIS.md) | 60초 데이터 PSD 분석과 진동 모드 peak 주파수 특징 |
+| [`analysis/plot_psd_random_60s.py`](analysis/plot_psd_random_60s.py) | case별 무작위 3런 파형·PSD 그림 (`plots/psd/`) |
