@@ -2,9 +2,10 @@
 
 60초 데이터(3,000런)에서 모선 6410 주파수 편차의 PSD를 case별로 비교했다. 결론은 이렇다. PSD의 전체 높이는 외란 크기 ΔP가 정하고, 관성(Ek) 정보는 0.5~1 Hz 전기기계 진동 봉우리의 **위치**에 있다. 이 위치를 특징(`osc_peak_Hz`)으로 뽑으면 관성을 같은 비율로 바꾼 case 1·3·5에서 Ek와의 순위상관이 −0.91~−0.95다. 발전기 정지·IBR이 들어간 case 7~10에서는 −0.36~−0.56으로 약해진다.
 
-- 데이터: `data/60s/` (`01_features_60s.ipynb`의 '파일 병합' 셀 출력, 저장소에 없음)
+- 데이터: `data/60s/` ([`01_merge_60s_rocof_vs_ek.ipynb`](01_merge_60s_rocof_vs_ek.ipynb)의 '파일 병합' 셀 출력, 저장소에 없음)
 - 신호: `FREQ_6410` (pu 편차) × 60 → Hz, 외란 후 0~60 s, 120 Hz
-- 코드: [`analysis/plot_psd_random_60s.py`](analysis/plot_psd_random_60s.py), [`01_features_60s.ipynb`](01_features_60s.ipynb)의 '케이스 별 PSD 분석' 절
+- 코드: [`analysis/plot_psd_random_60s.py`](analysis/plot_psd_random_60s.py), [`02_freq_vs_volt_psd_peak.ipynb`](02_freq_vs_volt_psd_peak.ipynb)
+- 전압 PSD 봉우리(`osc_peak_V_Hz`)와 이후 학습 실험(M3~M8)은 [README](README.md#02-주파수-psd와-전압-psd)에 정리했다.
 
 ---
 
@@ -143,10 +144,12 @@ Linaro et al., "Continuous estimation of power system inertia using convolutiona
 
 ## 5. 다음 단계
 
-- [ ] 벗어난 점 처리: `osc_peak_prom`과 함께 모델에 넣기, 탐색 구간 조정, 두 번째 봉우리 위치 추가
+- [x] 벗어난 점 처리: `osc_peak_prom`과 함께 모델에 넣기(M2), 두 번째 봉우리 위치 추가(전압 PSD로 M7, [README 05·06절](README.md#05-전압-psd-두-번째-봉우리와-ek))
+- [ ] 탐색 구간 조정
 - [ ] 봉우리 감쇠율(봉우리 폭)을 특징으로 추가
 - [ ] case 7~10에서 벗어난 점이 다른 진동 모드인지 확인
-- [ ] `osc_peak_Hz` + `rocof_Hz_s` 조합으로 모델 학습, leave-one-case-out 평가
+- [x] `osc_peak_Hz` + `rocof_Hz_s` 조합으로 모델 학습(M2, [README 03절](README.md#03-m0m5-비교와-m3-선정))
+- [ ] leave-one-case-out 평가
 - [ ] 조속기 파라미터를 바꾸는 case 8에서 봉우리 위치가 조속기와 무관한지 확인
 
 ## 재현
@@ -155,4 +158,4 @@ Linaro et al., "Continuous estimation of power system inertia using convolutiona
 python analysis/plot_psd_random_60s.py 0
 ```
 
-`01_features_60s.ipynb`의 '케이스 별 PSD 분석' 절을 위에서부터 실행하면 정규화 그림, `osc_peak_Hz`·`osc_peak_prom` 열, case별 산점도가 만들어진다. 노트북은 출력을 지운 상태로 올린다(런 이름이 출력되는 셀이 있음).
+[`02_freq_vs_volt_psd_peak.ipynb`](02_freq_vs_volt_psd_peak.ipynb)를 위에서부터 실행하면 정규화 그림, `osc_peak_Hz`·`osc_peak_prom` 열, case별 산점도가 만들어진다. 노트북은 출력을 지운 상태로 올린다(런 이름이 출력되는 셀이 있음).

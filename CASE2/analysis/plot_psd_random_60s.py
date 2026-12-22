@@ -1,7 +1,7 @@
 """
 case별 무작위 3런의 주파수 PSD (60초 데이터) — 눈으로 비교하기용
 
-데이터 : data/60s/waves.npy, time.npy, info.csv  (01_features_60s.ipynb의 '파일 병합' 셀 출력)
+데이터 : data/60s/waves.npy, time.npy, info.csv  (01_merge_60s_rocof_vs_ek.ipynb의 '파일 병합' 셀 출력)
 신호   : FREQ_6410 (pu 편차) × 60 × 1000 → mHz, 외란 후 0~60 s (fs 120 Hz)
 PSD    : 선형 추세 제거 → Hann 창 → periodogram. 기록 60 s라 해상도 약 0.017 Hz
 그림   : case마다 한 줄. 왼쪽 = 시간 파형, 오른쪽 = PSD (log-log, 모든 case 같은 축)
