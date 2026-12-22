@@ -21,9 +21,10 @@ M10은 M3에 집중도, Peak 2, EDR을 추가한 통합 모델이다. Test MAE�
 | [07](07_M7_ml_model_comparison_test.ipynb) | M7 입력으로 ML 모델 8종과 앙상블 비교, test 평가 | 전압 PSD_M7 | `M7_ML_comparison/` |
 | [08](08_M8_volt_psd_concentration.ipynb) | 전압 PSD 에너지 집중도 특징 추가(M8) | — | `M8/` |
 | [09](09_M8_peak2_combo_relative_error.ipynb) | Peak 2와 집중도 동시 사용(M8_Peak2), 상대오차별 예측 성공률 | — | `M8/` |
-| [10](10_M9_compare_cells.ipynb) | M9와 M10의 검증 성능 비교 | — | `M9/` |
+| [10](10_M9_volt_energy_decay_ratio.ipynb) · [비교용](10_M9_compare_cells.ipynb) | EDR 분석과 M9·M10 검증 성능 비교 | — | `M9/` |
 | [11](11_M10_test.ipynb) | M10 Test 평가, 짝지은 부트스트랩, 관성 구간별 예측 편향 | 결과는 `CASE2/results/M10/` | — |
 | [12](12_train_test_Ek_distribution.ipynb) | Train과 Test의 실제 Ek 분포 및 Train의 M10 특징 20개 비교 | — | `12_Ek_distribution/` |
+| [13](13_peak1_vs_Ek_pairs.ipynb) | Peak 1 주파수가 비슷하고 실제 Ek가 다른 런 비교 | — | `13_peak1_pairs/` |
 
 - CASE2 폴더에서 연다. 입력 데이터는 계통 정보가 들어 있어 저장소에 없다.
 - 01은 `y.csv`, `X.csv`, `split.csv`를 다시 쓰고 03의 마지막 셀은 M3 원본을 덮어쓴다. **비교 실험에서는 이 두 노트북을 다시 실행하지 않는다.**
@@ -264,10 +265,16 @@ Train만 사용해 Case별로 실제 Ek를 저·중·고관성 70건씩 나눴�
 
 12번의 결과는 `plots/12_Ek_distribution/`에 저장된다. `Ek_statistics.csv`와 `Ek_coverage.csv`에서 실제 Ek 분포를, `M10_KS.csv`와 `M10_KS.png`에서 200개 Case·특징 조합을, `M10_features_case_9.png` 등에서 구간별 원자료 분포를 확인할 수 있다.
 
+## 13. Peak 1 주파수가 비슷한 런의 관성에너지 차이
+
+[13번 노트북](13_peak1_vs_Ek_pairs.ipynb)에서 동일 Case의 Train 210건을 두 개씩 짝지어 총 219,450쌍을 비교했다. Peak 1 차이가 0.005 Hz 이하인 쌍 중 실제 Ek 차이가 30 GW·s 이상인 비율은 Case 7~10에서 각각 25.82%, 24.86%, 27.82%, 22.02%였다. 각 런이 여러 쌍에 포함되므로 이 비율을 예측 실패율로 해석할 수 없다.
+
+Case 10의 최대 차이는 84.85 GW·s였다. 두 런의 추출 주파수 차이는 0.000457 Hz였다. 이는 추정값의 차이이며 60초 PSD의 주파수 분해능을 의미하지 않는다. [Case별 집계](plots/13_peak1_pairs/summary.csv)와 [비교 산점도](plots/13_peak1_pairs/peak1_pairs.png)를 참고한다.
+
 ## 다음 연구 계획
 
 1. 이후 특징 선정은 train과 val에서 진행한다. 07과 11에서 사용한 test 분할을 반복 튜닝에 사용하지 않는다.
-2. **다음 분석** — Train에서 같은 Case 안에 Peak 1 주파수가 비슷하지만 실제 Ek 차이가 큰 런이 얼마나 있는지 확인한다. Case 6~10과 Case 1~5를 비교하고 Peak 2, 집중도, EDR이 해당 런을 구분하는지 살펴본다.
+2. 13번에서 선정한 Train 쌍의 실제 전압 파형과 PSD를 비교하고 Peak 2, 집중도, EDR이 해당 런을 구분하는지 살펴본다.
 3. Case 하나를 통째로 빼는 평가(leave-one-case-out)로 처음 보는 계통 구성에 대한 성능을 확인한다.
 4. 남은 특징 후보도 M3에서 하나씩 시작한다. M10은 통합 모델에 사용했다.
 
