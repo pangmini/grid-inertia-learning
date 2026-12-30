@@ -1,0 +1,28 @@
+﻿feature,설명,M10 포함
+rocof_Hz_s,초기 RoCoF,True
+df_1s_Hz,1초 주파수 편차,True
+df_2s_Hz,2초 주파수 편차,True
+df_3s_Hz,3초 주파수 편차,True
+df_4s_Hz,4초 주파수 편차,True
+dV_0s_pu,외란 직후 전압 변화,True
+dV_4s_pu,4초 전압 변화,True
+dAng_0s_deg,외란 직후 위상각 변화,True
+dAng_1s_deg,1초 위상각 변화,True
+nadir_Hz,최대 주파수 편차,True
+nadir_t_s,최대 주파수 편차 도달 시간,True
+dfss_Hz,정상상태 주파수 편차,True
+df4_per_rocof,4초 편차 / RoCoF,True
+nadir_per_rocof,최대 편차 / RoCoF,True
+dfss_per_rocof,정상상태 편차 / RoCoF,True
+osc_peak_V_prom,전압 피크 뚜렷함,True
+osc_V_concentration,전압 피크 집중도,True
+osc_peak_V2_Hz,전압 두 번째 피크,True
+EDR,전압 진동 에너지 감쇠비,True
+osc_peak_Hz,주파수 PSD 피크,False
+osc_peak_prom,주파수 피크 뚜렷함,False
+peak_gap,전압 두 번째 피크 - Peak1,False
+freq_minus_volt,주파수 PSD 피크 - Peak1,False
+df1_per_rocof,1초 편차 / RoCoF,False
+df2_per_rocof,2초 편차 / RoCoF,False
+df3_per_rocof,3초 편차 / RoCoF,False
+dfss_per_nadir,정상상태 편차 / 최대 편차,False
