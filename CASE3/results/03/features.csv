@@ -1,0 +1,40 @@
+﻿group,group_name,feature,name,mask_bit
+A,초기 주파수,rocof_Hz_s,초기 RoCoF,10
+A,초기 주파수,df_1s_Hz,1초 주파수 편차,11
+A,초기 주파수,df_2s_Hz,2초 주파수 편차,12
+A,초기 주파수,df_3s_Hz,3초 주파수 편차,13
+A,초기 주파수,df_4s_Hz,4초 주파수 편차,14
+B,주파수 회복,nadir_Hz,최대 주파수 편차,19
+B,주파수 회복,nadir_t_s,최대 주파수 편차 도달 시간,0
+B,주파수 회복,dfss_Hz,정상상태 주파수 편차,20
+B,주파수 회복,dfss_per_nadir,정상상태 편차 / 최대 편차,1
+C,RoCoF 비율,df1_per_rocof,1초 편차 / RoCoF,29
+C,RoCoF 비율,df2_per_rocof,2초 편차 / RoCoF,30
+C,RoCoF 비율,df3_per_rocof,3초 편차 / RoCoF,31
+C,RoCoF 비율,df4_per_rocof,4초 편차 / RoCoF,21
+C,RoCoF 비율,nadir_per_rocof,최대 편차 / RoCoF,22
+C,RoCoF 비율,dfss_per_rocof,정상상태 편차 / RoCoF,23
+D,전압과 위상각,dV_0s_pu,외란 직후 전압 변화,15
+D,전압과 위상각,dV_4s_pu,4초 전압 변화,16
+D,전압과 위상각,dAng_0s_deg,외란 직후 위상각 변화,17
+D,전압과 위상각,dAng_1s_deg,1초 위상각 변화,18
+E,전압 피크와 감쇠,osc_peak_V_prom,전압 피크 뚜렷함,24
+E,전압 피크와 감쇠,osc_V_concentration,전압 피크 집중도,2
+E,전압 피크와 감쇠,osc_peak_V2_Hz,전압 두 번째 피크,25
+E,전압 피크와 감쇠,peak_gap,전압 두 번째 피크 - Peak1,27
+E,전압 피크와 감쇠,EDR,전압 진동 에너지 감쇠비,4
+F,주파수 PSD,osc_peak_Hz,주파수 PSD 피크,3
+F,주파수 PSD,osc_peak_prom,주파수 피크 뚜렷함,26
+F,주파수 PSD,freq_minus_volt,주파수 PSD 피크 - Peak1,28
+F,주파수 PSD,f_entropy,주파수 엔트로피,38
+G,RoCoF 피크,r_peak,RoCoF 피크 주파수,5
+G,RoCoF 피크,r_prom,RoCoF 피크 뚜렷함,32
+G,RoCoF 피크,r_conc,RoCoF 피크 집중도,33
+H,RoCoF 스펙트럼 분포,r_entropy,RoCoF 엔트로피,6
+H,RoCoF 스펙트럼 분포,r_center,RoCoF 중심 주파수,34
+H,RoCoF 스펙트럼 분포,r_width,RoCoF 대역폭,7
+H,RoCoF 스펙트럼 분포,r_power,RoCoF 대역 전력,35
+I,전압 변화율 스펙트럼 분포,v_entropy,전압 변화율 엔트로피,8
+I,전압 변화율 스펙트럼 분포,v_center,전압 변화율 중심 주파수,36
+I,전압 변화율 스펙트럼 분포,v_width,전압 변화율 대역폭,9
+I,전압 변화율 스펙트럼 분포,v_power,전압 변화율 대역 전력,37

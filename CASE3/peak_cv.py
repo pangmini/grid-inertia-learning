@@ -31,7 +31,9 @@ LABELS = {
 }
 
 
-def load():
+def load(part='train'):
+    if part not in ('train','val'):
+        raise ValueError('학습 또는 검증만 허용합니다.')
     d = DIR.parent / 'CASE2' / 'data' / '60s'
     OUT.mkdir(exist_ok=True)
     assert hashlib.sha256((d/'전압 PSD.csv').read_bytes()).hexdigest() == (
@@ -40,7 +42,7 @@ def load():
     keys = ['batch', 'out_file']
     assert not split.duplicated(keys).any()
     assert split.split.value_counts().to_dict() == {'train':2100,'val':450,'test':450}
-    ids = split.index[split.split.eq('train')].to_numpy()
+    ids = split.index[split.split.eq(part)].to_numpy()
 
     def read(name):
         tab = pd.read_csv(d/(name+'.csv'))
@@ -59,7 +61,7 @@ def load():
     fs = 1/np.median(np.diff(t))
     sos = butter(4,[.4,1.2],btype='bandpass',fs=fs,output='sos')
     x = b.assign(osc_V_concentration=np.nan,osc_peak_V2_Hz=read('전압 PSD_M7').osc_peak_V2_Hz,EDR=np.nan)
-    # CASE2 11번과 같은 계산, 파형은 학습 행만 읽는다.
+    # CASE2 11번과 같은 계산, 지정한 분할의 파형만 읽는다.
     for ix in np.array_split(np.arange(len(ids)), 14):
         v = waves[ids[ix],:,1].astype(float)
         dv = (v-v[:,t<-.001].mean(axis=1,keepdims=True))*1000
@@ -78,15 +80,15 @@ def load():
     for i,name in enumerate(RATIOS,1):
         x[name] = abs(x[f'df_{i}s_Hz']/x.rocof_Hz_s)
     x['dfss_per_nadir'] = abs(x.dfss_Hz/x.nadir_Hz)
-    assert x.shape==(2100,28) and set(x)==set(LABELS)|{PEAK}
+    assert x.shape==(len(ids),28) and set(x)==set(LABELS)|{PEAK}
     assert len(m10)==20 and np.isfinite(x).all().all()
     fold = np.full(len(ids),-1)
     kf = StratifiedKFold(n_splits=5,shuffle=True,random_state=2026)
     for k,(fit,hold) in enumerate(kf.split(x,meta.case_name)):
         assert not np.intersect1d(fit,hold).size and (fold[hold]==-1).all()
         fold[hold]=k
-    assert (np.bincount(fold)==420).all()
-    assert (pd.crosstab(meta.case_name,fold)==42).all().all()
+    assert (np.bincount(fold)==len(ids)//5).all()
+    assert (pd.crosstab(meta.case_name,fold)==len(ids)//50).all().all()
     info = meta[['case_name','inspect_verdict','dist_type','base_case']].copy()
     info['row_id'],info['fold'] = ids,fold
     return x,target,info,m10

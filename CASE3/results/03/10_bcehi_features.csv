@@ -1,0 +1,25 @@
+﻿group,group_name,feature,name,M10 포함
+기본,전압 Peak1,osc_peak_V_Hz,전압 변화율 PSD 첫 피크 주파수,공통
+B,주파수 회복,nadir_Hz,최대 주파수 편차,공통
+B,주파수 회복,nadir_t_s,최대 주파수 편차 도달 시간,공통
+B,주파수 회복,dfss_Hz,정상상태 주파수 편차,공통
+B,주파수 회복,dfss_per_nadir,정상상태 편차 / 최대 편차,BCEHI에만 포함
+C,RoCoF 비율,df1_per_rocof,1초 편차 / RoCoF,BCEHI에만 포함
+C,RoCoF 비율,df2_per_rocof,2초 편차 / RoCoF,BCEHI에만 포함
+C,RoCoF 비율,df3_per_rocof,3초 편차 / RoCoF,BCEHI에만 포함
+C,RoCoF 비율,df4_per_rocof,4초 편차 / RoCoF,공통
+C,RoCoF 비율,nadir_per_rocof,최대 편차 / RoCoF,공통
+C,RoCoF 비율,dfss_per_rocof,정상상태 편차 / RoCoF,공통
+E,전압 피크와 감쇠,osc_peak_V_prom,전압 피크 뚜렷함,공통
+E,전압 피크와 감쇠,osc_V_concentration,전압 피크 집중도,공통
+E,전압 피크와 감쇠,osc_peak_V2_Hz,전압 두 번째 피크,공통
+E,전압 피크와 감쇠,peak_gap,전압 두 번째 피크 - Peak1,BCEHI에만 포함
+E,전압 피크와 감쇠,EDR,전압 진동 에너지 감쇠비,공통
+H,RoCoF 스펙트럼 분포,r_entropy,RoCoF 엔트로피,BCEHI에만 포함
+H,RoCoF 스펙트럼 분포,r_center,RoCoF 중심 주파수,BCEHI에만 포함
+H,RoCoF 스펙트럼 분포,r_width,RoCoF 대역폭,BCEHI에만 포함
+H,RoCoF 스펙트럼 분포,r_power,RoCoF 대역 전력,BCEHI에만 포함
+I,전압 변화율 스펙트럼 분포,v_entropy,전압 변화율 엔트로피,BCEHI에만 포함
+I,전압 변화율 스펙트럼 분포,v_center,전압 변화율 중심 주파수,BCEHI에만 포함
+I,전압 변화율 스펙트럼 분포,v_width,전압 변화율 대역폭,BCEHI에만 포함
+I,전압 변화율 스펙트럼 분포,v_power,전압 변화율 대역 전력,BCEHI에만 포함
